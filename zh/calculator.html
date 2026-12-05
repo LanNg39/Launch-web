@@ -1,0 +1,477 @@
+<!doctype html>
+<!--
+  ============================================================
+  Hanoi-BNP — 简体中文 — trang: calculator
+  ============================================================
+
+  CÁCH SỬA:
+  • Chữ hiển thị trên web nằm giữa các thẻ, ví dụ:
+        <h2>Bốn trụ cột tư vấn đầu tư</h2>
+    -> chỉ sửa phần chữ, GIỮ NGUYÊN <h2> và </h2>.
+  • Muốn đổi màu / cỡ chữ / khoảng cách: sửa file css/styles.css
+    (dùng Ctrl+F tìm tên class, ví dụ .btn-primary).
+  • Lưu file (Ctrl+S) rồi F5 lại trình duyệt là thấy thay đổi ngay.
+
+  LƯU Ý:
+  • Website có 3 ngôn ngữ. Sửa xong bản tiếng Việt nhớ sửa cả
+    en/calculator.html (tiếng Anh) và zh/calculator.html (tiếng Trung).
+  • Đừng đổi tên file, sẽ làm hỏng liên kết giữa các trang.
+  • Nên copy cả thư mục ra chỗ khác để sao lưu trước khi sửa nhiều.
+  ============================================================
+-->
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>项目可行性计算器 | Hanoi-BNP</title>
+  <meta name="description" content="免费工具，快速估算项目的 NPV、IRR、回收期与偿债能力。" />
+  <link rel="canonical" href="https://www.hanoi-bnp.vn/zh/calculator/" />
+  <link rel="alternate" hreflang="vi" href="https://www.hanoi-bnp.vn/calculator/" />
+  <link rel="alternate" hreflang="en" href="https://www.hanoi-bnp.vn/en/calculator/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.hanoi-bnp.vn/zh/calculator/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.hanoi-bnp.vn/calculator/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hanoi-BNP" />
+  <meta property="og:title" content="项目可行性计算器 | Hanoi-BNP" />
+  <meta property="og:description" content="免费工具，快速估算项目的 NPV、IRR、回收期与偿债能力。" />
+  <meta property="og:url" content="https://www.hanoi-bnp.vn/zh/calculator/" />
+  <meta property="og:locale" content="zh_Hans" />
+  <meta property="og:image" content="https://www.hanoi-bnp.vn/icon-512.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <meta name="theme-color" content="#1d4f8a" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="../icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/logo-assets.css" />
+  <script>(function(){try{var s=localStorage.getItem('hbnp-theme');var d=s?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+</head>
+<body>
+  
+<a class="skip-link" href="#main">跳转至主要内容</a>
+<!-- ===== ĐẦU TRANG: logo, menu, nút đổi ngôn ngữ, nút sáng/tối ===== -->
+<header class="site-header" data-site-header data-scrolled="false">
+  <div class="container">
+    <a class="brand" href="../zh/index.html">
+      <span class="brand-logo">Hanoi-BNP — 另类投资 | 私募股权</span>
+    </a>
+
+    <nav class="main-nav" data-main-nav data-open="false" aria-label="首页">
+      <ul><li><a href="../zh/index.html">首页</a></li><li><a href="../zh/about.html">关于我们</a></li><li class="has-submenu" data-submenu>
+          <span class="nav-parent">
+            <a href="../zh/services.html">服务</a>
+            <button class="submenu-toggle" type="button" data-submenu-toggle
+                    aria-expanded="false" aria-label="服务">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+          </span>
+          <ul class="submenu"><li><a href="../zh/services.html#fundraising">融资顾问</a></li><li><a href="../zh/services.html#modeling-valuation">财务建模与估值</a></li><li><a href="../zh/services.html#restructuring">资本结构与重组</a></li><li><a href="../zh/services.html#investor-materials">融资材料与投资者对接</a></li><li><a href="../zh/services.html#growth-strategy">增长与扩张战略</a></li><li><a href="../zh/services.html#bond-debt">债券发行与债务市场</a></li></ul>
+        </li><li><a href="../zh/calculator.html" aria-current="page">工具</a></li><li><a href="../zh/insights.html">文章</a></li></ul>
+      <a class="btn btn-primary nav-cta" href="../zh/contact.html">联系我们</a>
+    </nav>
+
+    <div class="header-tools">
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="浅色模式 / 深色模式">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19v2.5M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19 12h2.5M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.3A8.5 8.5 0 1 1 9.7 4a7 7 0 0 0 10.3 10.3z"/></svg>
+      </button>
+
+      <div class="lang-switch" data-lang-switch data-open="false">
+        <button class="lang-trigger" type="button" data-lang-trigger aria-haspopup="true" aria-expanded="false" aria-label="语言">
+          <span>CN</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="lang-menu" role="menu"><a href="../calculator.html"><span>Tiếng Việt</span><span class="lang-code">VN</span></a><a href="../en/calculator.html"><span>English</span><span class="lang-code">EN</span></a><a href="../zh/calculator.html" aria-current="true"><span>简体中文</span><span class="lang-code">CN</span></a></div>
+      </div>
+
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="菜单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+  <!-- ===== NỘI DUNG CHÍNH CỦA TRANG (phần bạn sẽ sửa nhiều nhất) ===== -->
+  <main id="main">
+    
+  
+  <section class="page-header">
+    <div class="container">
+      <div class="page-header-copy">
+        <p class="label">在线工具</p>
+        <h1>投资项目可行性快速测算</h1>
+        <p class="lede">这是一个测算演示：输入项目的基本假设，即可快速估算净现值、内部收益率、回收期与偿债能力。结果仅供初步参考——如需为您的项目建立完整的财务模型，请联系 Hanoi-BNP 团队获取深入咨询。</p>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <form class="calc" data-calculator novalidate>
+        <div class="calc-grid">
+
+          <fieldset class="calc-group">
+            <legend>项目规模</legend>
+            
+    <div class="calc-field">
+      <label for="capex">总投资额</label>
+      <div class="calc-input">
+        <input type="number" id="capex" name="capex" placeholder="请输入数字"
+               step="any" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">十亿越南盾</span>
+      </div>
+      <span class="calc-hint">使项目投入运营所需的全部支出</span>
+    </div>
+            
+    <div class="calc-field">
+      <label for="buildYears">建设期</label>
+      <div class="calc-input">
+        <input type="number" id="buildYears" name="buildYears" placeholder="请输入数字"
+               step="1" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">年</span>
+      </div>
+      <span class="calc-hint">开始产生收入前的年数</span>
+    </div>
+            
+    <div class="calc-field">
+      <label for="opYears">运营期</label>
+      <div class="calc-input">
+        <input type="number" id="opYears" name="opYears" placeholder="请输入数字"
+               step="1" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">年</span>
+      </div>
+      <span class="calc-hint">预计的运营年限</span>
+    </div>
+          </fieldset>
+
+          <fieldset class="calc-group">
+            <legend>收入与成本</legend>
+            
+    <div class="calc-field">
+      <label for="revenue">首年收入</label>
+      <div class="calc-input">
+        <input type="number" id="revenue" name="revenue" placeholder="请输入数字"
+               step="any" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">十亿越南盾</span>
+      </div>
+      <span class="calc-hint">运营首年的收入</span>
+    </div>
+            
+    <div class="calc-field">
+      <label for="growth">收入增长率</label>
+      <div class="calc-input">
+        <input type="number" id="growth" name="growth" placeholder="请输入数字"
+               step="any" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">%/年</span>
+      </div>
+      <span class="calc-hint">年均收入增长幅度</span>
+    </div>
+            
+    <div class="calc-field">
+      <label for="opex">首年运营成本</label>
+      <div class="calc-input">
+        <input type="number" id="opex" name="opex" placeholder="请输入数字"
+               step="any" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">十亿越南盾</span>
+      </div>
+      <span class="calc-hint">运营成本，不含折旧与利息</span>
+    </div>
+          </fieldset>
+
+          <fieldset class="calc-group">
+            <legend>资本结构</legend>
+            
+    <div class="calc-field">
+      <label for="debtShare">债务融资比例</label>
+      <div class="calc-input">
+        <input type="number" id="debtShare" name="debtShare" placeholder="请输入数字"
+               step="any" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">%</span>
+      </div>
+      <span class="calc-hint">债务占总投资的比例</span>
+    </div>
+            
+    <div class="calc-field">
+      <label for="interest">贷款利率</label>
+      <div class="calc-input">
+        <input type="number" id="interest" name="interest" placeholder="请输入数字"
+               step="any" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">%/年</span>
+      </div>
+      <span class="calc-hint">贷款的综合平均利率</span>
+    </div>
+            
+    <div class="calc-field">
+      <label for="tenor">贷款期限</label>
+      <div class="calc-input">
+        <input type="number" id="tenor" name="tenor" placeholder="请输入数字"
+               step="1" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">年</span>
+      </div>
+      <span class="calc-hint">自运营起算的还款年限</span>
+    </div>
+          </fieldset>
+
+          <fieldset class="calc-group">
+            <legend>通用假设</legend>
+            
+    <div class="calc-field">
+      <label for="discount">折现率</label>
+      <div class="calc-input">
+        <input type="number" id="discount" name="discount" placeholder="请输入数字"
+               step="any" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">%/年</span>
+      </div>
+      <span class="calc-hint">加权平均资本成本，用于折现现金流</span>
+    </div>
+            
+    <div class="calc-field">
+      <label for="tax">企业所得税率</label>
+      <div class="calc-input">
+        <input type="number" id="tax" name="tax" placeholder="请输入数字"
+               step="any" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">%</span>
+      </div>
+      <span class="calc-hint">适用于利润的税率</span>
+    </div>
+            
+    <div class="calc-field">
+      <label for="terminal">残值</label>
+      <div class="calc-input">
+        <input type="number" id="terminal" name="terminal" placeholder="请输入数字"
+               step="any" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">%</span>
+      </div>
+      <span class="calc-hint">退出时可回收的价值，按投资额的百分比计</span>
+    </div>
+          </fieldset>
+
+        </div>
+
+        <p class="calc-error" data-calc-error hidden role="alert">请先填写完所有空白项，再进行测算。</p>
+
+        <div class="calc-actions">
+          <button class="btn btn-primary" type="submit">开始测算 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="btn btn-outline" type="reset" data-calc-reset>重新输入</button>
+        </div>
+      </form>
+
+      <div class="calc-results" data-calc-results hidden aria-live="polite">
+        <div class="calc-verdict" data-calc-verdict>
+          <span class="calc-verdict-badge" data-calc-badge></span>
+          <p data-calc-verdict-text></p>
+        </div>
+
+        <div class="calc-metrics">
+          <div class="calc-metric">
+            <span class="calc-metric-label">NPV — 净现值</span>
+            <span class="calc-metric-value" data-metric="npv">—</span>
+            <span class="calc-metric-note" data-note="npv"></span>
+          </div>
+          <div class="calc-metric">
+            <span class="calc-metric-label">项目内部收益率</span>
+            <span class="calc-metric-value" data-metric="irr">—</span>
+            <span class="calc-metric-note" data-note="irr"></span>
+          </div>
+          <div class="calc-metric">
+            <span class="calc-metric-label">股权内部收益率</span>
+            <span class="calc-metric-value" data-metric="equityIrr">—</span>
+            <span class="calc-metric-note" data-note="equityIrr"></span>
+          </div>
+          <div class="calc-metric">
+            <span class="calc-metric-label">投资回收期</span>
+            <span class="calc-metric-value" data-metric="payback">—</span>
+            <span class="calc-metric-note" data-note="payback"></span>
+          </div>
+          <div class="calc-metric">
+            <span class="calc-metric-label">最低偿债备付率</span>
+            <span class="calc-metric-value" data-metric="dscr">—</span>
+            <span class="calc-metric-note" data-note="dscr"></span>
+          </div>
+          <div class="calc-metric">
+            <span class="calc-metric-label">首年经营利润率</span>
+            <span class="calc-metric-value" data-metric="margin">—</span>
+            <span class="calc-metric-note" data-note="margin"></span>
+          </div>
+        </div>
+
+        <div class="calc-chart-wrap">
+          <h3>项目各年度现金流</h3>
+          <div class="calc-chart" data-calc-chart role="img" aria-label="项目各年度现金流"></div>
+          <div class="calc-legend">
+            <span><i class="sw sw-pos"></i>正向现金流</span>
+            <span><i class="sw sw-neg"></i>负向现金流（投资支出）</span>
+          </div>
+        </div>
+
+        <p class="calc-disclaimer">测算结果为预可行性阶段的初步估算，完全基于您输入的假设，不构成投资建议。完整评估还需涵盖市场、法律、技术及敏感性分析。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DASHBOARD DEMO ====================
+       Bảng điều khiển mô phỏng, dùng để giới thiệu năng lực phân tích dữ liệu.
+       • TOÀN BỘ SỐ LIỆU LÀ SỐ GIẢ, sinh bằng công thức trong
+         public/js/dashboard.js — không có dữ liệu thật của khách hàng nào,
+         không có logo/nhận diện của bên thứ ba.
+       • Người xem chỉ XEM và LỌC được; không sửa, không tải dữ liệu nguồn.
+       • Sửa chữ: src/content/vi.ts (en.ts, zh.ts) → calculator.dashboard
+       ========================================================= -->
+  <section class="section-sm bg-subtle" id="dashboard">
+    <div class="container">
+      <div class="dash-head" data-reveal>
+        <span class="eyebrow">数据分析能力</span>
+        <h2>管理看板示例 <span class="dash-badge">演示版</span></h2>
+        <p class="lede">这是 Hanoi-BNP 为客户搭建管理报表的模拟演示：在同一屏幕内查看收入、成本、利润率与成本结构。您可以使用筛选器并将鼠标悬停在图表上查看明细。</p>
+      </div>
+
+      <div class="dash-wrap" data-dashboard data-reveal>
+        <div class="dash-filters">
+          <label class="dash-filter">
+            <span>财务年度</span>
+            <select data-dash-filter="year">
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+            </select>
+          </label>
+          <label class="dash-filter">
+            <span>业务板块</span>
+            <select data-dash-filter="segment">
+              <option value="all">全公司</option>
+              <option value="a">板块 A</option>
+              <option value="b">板块 B</option>
+              <option value="c">板块 C</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="dash-kpis" data-dash-kpis></div>
+
+        <div class="dash-charts">
+          <figure class="dash-card dash-card-wide">
+            <figcaption>各月收入与成本</figcaption>
+            <div class="dash-plot">
+              <div data-dash-bars></div>
+              <div class="dash-tip" hidden></div>
+            </div>
+            <div class="dash-legend">
+              <span><i class="dash-sw dash-s1"></i>收入</span>
+              <span><i class="dash-sw dash-s2"></i>成本</span>
+            </div>
+          </figure>
+
+          <figure class="dash-card">
+            <figcaption>各月利润率</figcaption>
+            <div class="dash-plot">
+              <div data-dash-line></div>
+              <div class="dash-tip" hidden></div>
+            </div>
+            <div class="dash-legend">
+              <span><i class="dash-sw dash-s3"></i>利润率</span>
+            </div>
+          </figure>
+
+          <figure class="dash-card">
+            <figcaption>全年成本结构</figcaption>
+            <div class="dash-break" data-dash-break></div>
+          </figure>
+        </div>
+
+        <div class="dash-tablebar">
+          <button class="btn-ghost" type="button" data-dash-table-toggle aria-expanded="false">
+            查看数据表
+          </button>
+        </div>
+        <div class="dash-table" data-dash-table-wrap hidden>
+          <div data-dash-table></div>
+        </div>
+
+        <p class="dash-note">本看板上的所有数字均为模拟数据，仅用于展示界面效果，不包含任何客户资料，且仅可查看、无法编辑。</p>
+      </div>
+
+      <div class="dash-capability">
+        <h3 data-reveal>我们能为您的数据做什么</h3>
+        <div class="grid grid-4">
+          
+          <div class="dash-cap-item" data-reveal style="transition-delay:0ms">
+            <h4>数据连接与清洗</h4>
+            <p>将会计、销售与电子表格数据整合为统一模型，口径一致。</p>
+          </div>
+          <div class="dash-cap-item" data-reveal style="transition-delay:70ms">
+            <h4>定期管理报表</h4>
+            <p>收入、成本、现金流与各板块绩效指标，按月或按周更新。</p>
+          </div>
+          <div class="dash-cap-item" data-reveal style="transition-delay:140ms">
+            <h4>预测与情景模拟</h4>
+            <p>把报表与财务模型打通，在决策前测试价格、销量与利率等情景。</p>
+          </div>
+          <div class="dash-cap-item" data-reveal style="transition-delay:210ms">
+            <h4>安全与权限管理</h4>
+            <p>您的数据仅对获授权的人员可见；本公开演示不含任何真实数据。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+        <div class="cta-band bg-navy calc-cta">
+          <div class="cta-band-copy">
+            <h2>希望对您的项目做更深入的分析？</h2>
+            <p class="lede">Hanoi-BNP 团队可为您搭建详细财务模型、进行敏感性分析，并就适合您项目的资本结构提供专业建议。</p>
+          </div>
+          <a class="btn btn-accent" href="../zh/contact.html">获取专业咨询 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  </main>
+  
+<!-- ===== CHÂN TRANG: liên kết, mạng xã hội, miễn trừ trách nhiệm ===== -->
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../zh/index.html">
+          <span class="brand-logo">Hanoi-BNP — 另类投资 | 私募股权</span>
+        </a>
+        <p>独立财务与并购顾问，站在越南企业主一边。</p>
+        <div class="footer-contact">
+          <a href="tel:+84823814444">+84 823 814 444</a>
+          <a href="mailto:hanoi-bnp@hotmail.com">hanoi-bnp@hotmail.com</a>
+        </div>
+      </div>
+      
+      <div class="footer-col">
+        <h4>页面</h4>
+        <ul><li><a href="../zh/about.html">关于我们</a></li><li><a href="../zh/services.html">服务</a></li><li><a href="../zh/calculator.html">工具</a></li><li><a href="../zh/insights.html">文章</a></li><li><a href="../zh/contact.html">联系我们</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>服务</h4>
+        <ul><li><a href="../zh/services.html#fundraising">融资</a></li><li><a href="../zh/services.html#modeling-valuation">建模与估值</a></li><li><a href="../zh/services.html#restructuring">资本结构</a></li><li><a href="../zh/services.html#investor-materials">融资材料</a></li><li><a href="../zh/services.html#growth-strategy">增长战略</a></li><li><a href="../zh/services.html#bond-debt">债券与债务</a></li></ul>
+      </div>
+    </div>
+
+    
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Hanoi-BNP. 保留所有权利。</span>
+      <span>越南河内 栋多郡 Hào Nam</span>
+    </div>
+  </div>
+</footer>
+  <script src="../js/main.js" defer></script>
+  <script>window.HBNP_CALC = {"unit":"十亿越南盾","unitYear":"年","notes":{"npvGood":"项目能够创造增量价值","npvBad":"尚不足以覆盖资本成本","irrGood":"高于折现率","irrBad":"低于折现率","equityGood":"达到股东的收益要求","equityBad":"未达到股东的收益要求","paybackNone":"在项目周期内无法收回投资","dscrGood":"偿债能力充足（≥ 1.20倍）","dscrBad":"存在偿债风险，银行通常要求 ≥ 1.20倍","dscrNone":"该项目未使用债务融资","marginGood":"利润率良好","marginBad":"利润率偏薄，对成本波动较为敏感"},"verdicts":{"strong":{"label":"具备可行性","text":"依据您输入的假设，本项目满足三项核心标准：能够创造价值、收益率高于资本成本、且具备充足偿债能力。可在此基础上推进详细尽职调查。"},"review":{"label":"有待进一步评估","text":"项目仅部分满足评估标准。通常需要调整资本结构、重新商定投资成本，或复核收入假设后再做决策。"},"weak":{"label":"暂不具备可行性","text":"按照当前假设，项目尚未达到基本财务标准。建议重新审视投资规模、收入模式或融资方案。"}}};</script>
+  <script src="../js/calculator.js" defer></script>
+  <script>window.HBNP_DASH = {"unit":"十亿","months":["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],"costCats":["销售成本","人力成本","销售与市场","管理费用"],"kpi":{"revenue":"收入","cost":"成本","profit":"利润","margin":"利润率"},"series":{"revenue":"收入","cost":"成本","profit":"利润","margin":"利润率"},"charts":{"monthly":"各月收入与成本","margin":"各月利润率","breakdown":"全年成本结构","table":"分月明细（单位：十亿越南盾）"},"tableHead":{"month":"月份"},"showTable":"查看数据表","hideTable":"隐藏数据表"};</script>
+  <script src="../js/dashboard.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,477 @@
+<!doctype html>
+<!--
+  ============================================================
+  Hanoi-BNP — Tiếng Việt — trang: calculator
+  ============================================================
+
+  CÁCH SỬA:
+  • Chữ hiển thị trên web nằm giữa các thẻ, ví dụ:
+        <h2>Bốn trụ cột tư vấn đầu tư</h2>
+    -> chỉ sửa phần chữ, GIỮ NGUYÊN <h2> và </h2>.
+  • Muốn đổi màu / cỡ chữ / khoảng cách: sửa file css/styles.css
+    (dùng Ctrl+F tìm tên class, ví dụ .btn-primary).
+  • Lưu file (Ctrl+S) rồi F5 lại trình duyệt là thấy thay đổi ngay.
+
+  LƯU Ý:
+  • Website có 3 ngôn ngữ. Sửa xong bản tiếng Việt nhớ sửa cả
+    en/calculator.html (tiếng Anh) và zh/calculator.html (tiếng Trung).
+  • Đừng đổi tên file, sẽ làm hỏng liên kết giữa các trang.
+  • Nên copy cả thư mục ra chỗ khác để sao lưu trước khi sửa nhiều.
+  ============================================================
+-->
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Công cụ tính khả thi dự án | Hanoi-BNP</title>
+  <meta name="description" content="Công cụ miễn phí giúp ước lượng nhanh NPV, IRR, thời gian hoàn vốn và khả năng trả nợ của dự án." />
+  <link rel="canonical" href="https://www.hanoi-bnp.vn/calculator/" />
+  <link rel="alternate" hreflang="vi" href="https://www.hanoi-bnp.vn/calculator/" />
+  <link rel="alternate" hreflang="en" href="https://www.hanoi-bnp.vn/en/calculator/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.hanoi-bnp.vn/zh/calculator/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.hanoi-bnp.vn/calculator/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hanoi-BNP" />
+  <meta property="og:title" content="Công cụ tính khả thi dự án | Hanoi-BNP" />
+  <meta property="og:description" content="Công cụ miễn phí giúp ước lượng nhanh NPV, IRR, thời gian hoàn vốn và khả năng trả nợ của dự án." />
+  <meta property="og:url" content="https://www.hanoi-bnp.vn/calculator/" />
+  <meta property="og:locale" content="vi" />
+  <meta property="og:image" content="https://www.hanoi-bnp.vn/icon-512.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <meta name="theme-color" content="#1d4f8a" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/logo-assets.css" />
+  <script>(function(){try{var s=localStorage.getItem('hbnp-theme');var d=s?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+</head>
+<body>
+  
+<a class="skip-link" href="#main">Chuyển tới nội dung chính</a>
+<!-- ===== ĐẦU TRANG: logo, menu, nút đổi ngôn ngữ, nút sáng/tối ===== -->
+<header class="site-header" data-site-header data-scrolled="false">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-logo">Hanoi-BNP — Alternative Investments | Private Equity</span>
+    </a>
+
+    <nav class="main-nav" data-main-nav data-open="false" aria-label="Trang chủ">
+      <ul><li><a href="index.html">Trang chủ</a></li><li><a href="about.html">Về chúng tôi</a></li><li class="has-submenu" data-submenu>
+          <span class="nav-parent">
+            <a href="services.html">Dịch vụ</a>
+            <button class="submenu-toggle" type="button" data-submenu-toggle
+                    aria-expanded="false" aria-label="Dịch vụ">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+          </span>
+          <ul class="submenu"><li><a href="services.html#fundraising">Tư vấn huy động vốn</a></li><li><a href="services.html#modeling-valuation">Mô hình tài chính & định giá</a></li><li><a href="services.html#restructuring">Cấu trúc vốn & tái cấu trúc</a></li><li><a href="services.html#investor-materials">Hồ sơ gọi vốn & làm việc với nhà đầu tư</a></li><li><a href="services.html#growth-strategy">Chiến lược tăng trưởng & mở rộng</a></li><li><a href="services.html#bond-debt">Phát hành trái phiếu & thị trường nợ</a></li></ul>
+        </li><li><a href="calculator.html" aria-current="page">Công cụ</a></li><li><a href="insights.html">Bài viết</a></li></ul>
+      <a class="btn btn-primary nav-cta" href="contact.html">Liên hệ</a>
+    </nav>
+
+    <div class="header-tools">
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Chế độ sáng / Chế độ tối">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19v2.5M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19 12h2.5M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.3A8.5 8.5 0 1 1 9.7 4a7 7 0 0 0 10.3 10.3z"/></svg>
+      </button>
+
+      <div class="lang-switch" data-lang-switch data-open="false">
+        <button class="lang-trigger" type="button" data-lang-trigger aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ">
+          <span>VN</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="lang-menu" role="menu"><a href="calculator.html" aria-current="true"><span>Tiếng Việt</span><span class="lang-code">VN</span></a><a href="en/calculator.html"><span>English</span><span class="lang-code">EN</span></a><a href="zh/calculator.html"><span>简体中文</span><span class="lang-code">CN</span></a></div>
+      </div>
+
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+  <!-- ===== NỘI DUNG CHÍNH CỦA TRANG (phần bạn sẽ sửa nhiều nhất) ===== -->
+  <main id="main">
+    
+  
+  <section class="page-header">
+    <div class="container">
+      <div class="page-header-copy">
+        <p class="label">Công cụ</p>
+        <h1>Đánh giá sơ bộ tính khả thi dự án đầu tư</h1>
+        <p class="lede">Đây là bản demo tính toán: nhập các giả định cơ bản để ước lượng nhanh NPV, IRR, thời gian hoàn vốn và khả năng trả nợ của dự án. Kết quả chỉ mang tính tham khảo ban đầu — để có mô hình tài chính đầy đủ cho dự án của bạn, hãy liên hệ đội ngũ Hanoi-BNP để được tư vấn chuyên sâu.</p>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <form class="calc" data-calculator novalidate>
+        <div class="calc-grid">
+
+          <fieldset class="calc-group">
+            <legend>Quy mô dự án</legend>
+            
+    <div class="calc-field">
+      <label for="capex">Tổng vốn đầu tư</label>
+      <div class="calc-input">
+        <input type="number" id="capex" name="capex" placeholder="Điền số vào đây"
+               step="any" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">tỷ đồng</span>
+      </div>
+      <span class="calc-hint">Toàn bộ chi phí để đưa dự án vào vận hành</span>
+    </div>
+            
+    <div class="calc-field">
+      <label for="buildYears">Thời gian xây dựng</label>
+      <div class="calc-input">
+        <input type="number" id="buildYears" name="buildYears" placeholder="Điền số vào đây"
+               step="1" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">năm</span>
+      </div>
+      <span class="calc-hint">Số năm trước khi bắt đầu có doanh thu</span>
+    </div>
+            
+    <div class="calc-field">
+      <label for="opYears">Thời gian vận hành</label>
+      <div class="calc-input">
+        <input type="number" id="opYears" name="opYears" placeholder="Điền số vào đây"
+               step="1" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">năm</span>
+      </div>
+      <span class="calc-hint">Số năm khai thác dự kiến</span>
+    </div>
+          </fieldset>
+
+          <fieldset class="calc-group">
+            <legend>Doanh thu & chi phí</legend>
+            
+    <div class="calc-field">
+      <label for="revenue">Doanh thu năm đầu</label>
+      <div class="calc-input">
+        <input type="number" id="revenue" name="revenue" placeholder="Điền số vào đây"
+               step="any" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">tỷ đồng</span>
+      </div>
+      <span class="calc-hint">Doanh thu của năm vận hành đầu tiên</span>
+    </div>
+            
+    <div class="calc-field">
+      <label for="growth">Tăng trưởng doanh thu</label>
+      <div class="calc-input">
+        <input type="number" id="growth" name="growth" placeholder="Điền số vào đây"
+               step="any" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">%/năm</span>
+      </div>
+      <span class="calc-hint">Mức tăng doanh thu bình quân mỗi năm</span>
+    </div>
+            
+    <div class="calc-field">
+      <label for="opex">Chi phí vận hành năm đầu</label>
+      <div class="calc-input">
+        <input type="number" id="opex" name="opex" placeholder="Điền số vào đây"
+               step="any" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">tỷ đồng</span>
+      </div>
+      <span class="calc-hint">Chi phí vận hành, chưa gồm khấu hao và lãi vay</span>
+    </div>
+          </fieldset>
+
+          <fieldset class="calc-group">
+            <legend>Cơ cấu vốn</legend>
+            
+    <div class="calc-field">
+      <label for="debtShare">Tỷ lệ vốn vay</label>
+      <div class="calc-input">
+        <input type="number" id="debtShare" name="debtShare" placeholder="Điền số vào đây"
+               step="any" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">%</span>
+      </div>
+      <span class="calc-hint">Phần vốn vay trong tổng vốn đầu tư</span>
+    </div>
+            
+    <div class="calc-field">
+      <label for="interest">Lãi suất vay</label>
+      <div class="calc-input">
+        <input type="number" id="interest" name="interest" placeholder="Điền số vào đây"
+               step="any" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">%/năm</span>
+      </div>
+      <span class="calc-hint">Lãi suất bình quân của khoản vay</span>
+    </div>
+            
+    <div class="calc-field">
+      <label for="tenor">Thời hạn vay</label>
+      <div class="calc-input">
+        <input type="number" id="tenor" name="tenor" placeholder="Điền số vào đây"
+               step="1" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">năm</span>
+      </div>
+      <span class="calc-hint">Số năm trả nợ kể từ khi vận hành</span>
+    </div>
+          </fieldset>
+
+          <fieldset class="calc-group">
+            <legend>Giả định chung</legend>
+            
+    <div class="calc-field">
+      <label for="discount">Tỷ suất chiết khấu</label>
+      <div class="calc-input">
+        <input type="number" id="discount" name="discount" placeholder="Điền số vào đây"
+               step="any" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">%/năm</span>
+      </div>
+      <span class="calc-hint">Chi phí vốn bình quân, dùng để chiết khấu dòng tiền</span>
+    </div>
+            
+    <div class="calc-field">
+      <label for="tax">Thuế thu nhập doanh nghiệp</label>
+      <div class="calc-input">
+        <input type="number" id="tax" name="tax" placeholder="Điền số vào đây"
+               step="any" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">%</span>
+      </div>
+      <span class="calc-hint">Thuế suất áp dụng cho lợi nhuận</span>
+    </div>
+            
+    <div class="calc-field">
+      <label for="terminal">Giá trị còn lại</label>
+      <div class="calc-input">
+        <input type="number" id="terminal" name="terminal" placeholder="Điền số vào đây"
+               step="any" inputmode="decimal" data-calc-input />
+        <span class="calc-suffix">%</span>
+      </div>
+      <span class="calc-hint">Giá trị thu hồi khi kết thúc, tính theo % vốn đầu tư</span>
+    </div>
+          </fieldset>
+
+        </div>
+
+        <p class="calc-error" data-calc-error hidden role="alert">Vui lòng điền đầy đủ các ô còn trống trước khi tính toán.</p>
+
+        <div class="calc-actions">
+          <button class="btn btn-primary" type="submit">Tính toán <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="btn btn-outline" type="reset" data-calc-reset>Nhập lại</button>
+        </div>
+      </form>
+
+      <div class="calc-results" data-calc-results hidden aria-live="polite">
+        <div class="calc-verdict" data-calc-verdict>
+          <span class="calc-verdict-badge" data-calc-badge></span>
+          <p data-calc-verdict-text></p>
+        </div>
+
+        <div class="calc-metrics">
+          <div class="calc-metric">
+            <span class="calc-metric-label">NPV — Giá trị hiện tại thuần</span>
+            <span class="calc-metric-value" data-metric="npv">—</span>
+            <span class="calc-metric-note" data-note="npv"></span>
+          </div>
+          <div class="calc-metric">
+            <span class="calc-metric-label">IRR dự án</span>
+            <span class="calc-metric-value" data-metric="irr">—</span>
+            <span class="calc-metric-note" data-note="irr"></span>
+          </div>
+          <div class="calc-metric">
+            <span class="calc-metric-label">IRR vốn chủ sở hữu</span>
+            <span class="calc-metric-value" data-metric="equityIrr">—</span>
+            <span class="calc-metric-note" data-note="equityIrr"></span>
+          </div>
+          <div class="calc-metric">
+            <span class="calc-metric-label">Thời gian hoàn vốn</span>
+            <span class="calc-metric-value" data-metric="payback">—</span>
+            <span class="calc-metric-note" data-note="payback"></span>
+          </div>
+          <div class="calc-metric">
+            <span class="calc-metric-label">DSCR thấp nhất</span>
+            <span class="calc-metric-value" data-metric="dscr">—</span>
+            <span class="calc-metric-note" data-note="dscr"></span>
+          </div>
+          <div class="calc-metric">
+            <span class="calc-metric-label">Biên lợi nhuận năm đầu</span>
+            <span class="calc-metric-value" data-metric="margin">—</span>
+            <span class="calc-metric-note" data-note="margin"></span>
+          </div>
+        </div>
+
+        <div class="calc-chart-wrap">
+          <h3>Dòng tiền dự án theo năm</h3>
+          <div class="calc-chart" data-calc-chart role="img" aria-label="Dòng tiền dự án theo năm"></div>
+          <div class="calc-legend">
+            <span><i class="sw sw-pos"></i>Dòng tiền dương</span>
+            <span><i class="sw sw-neg"></i>Dòng tiền âm (đầu tư)</span>
+          </div>
+        </div>
+
+        <p class="calc-disclaimer">Kết quả chỉ mang tính ước lượng sơ bộ ở mức tiền khả thi, dựa hoàn toàn trên các giả định bạn nhập vào, và không cấu thành lời khuyên đầu tư. Một thẩm định đầy đủ cần phân tích thị trường, pháp lý, kỹ thuật và độ nhạy của các biến số.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DASHBOARD DEMO ====================
+       Bảng điều khiển mô phỏng, dùng để giới thiệu năng lực phân tích dữ liệu.
+       • TOÀN BỘ SỐ LIỆU LÀ SỐ GIẢ, sinh bằng công thức trong
+         public/js/dashboard.js — không có dữ liệu thật của khách hàng nào,
+         không có logo/nhận diện của bên thứ ba.
+       • Người xem chỉ XEM và LỌC được; không sửa, không tải dữ liệu nguồn.
+       • Sửa chữ: src/content/vi.ts (en.ts, zh.ts) → calculator.dashboard
+       ========================================================= -->
+  <section class="section-sm bg-subtle" id="dashboard">
+    <div class="container">
+      <div class="dash-head" data-reveal>
+        <span class="eyebrow">Năng lực phân tích dữ liệu</span>
+        <h2>Dashboard quản trị mẫu <span class="dash-badge">BẢN DEMO</span></h2>
+        <p class="lede">Đây là bản mô phỏng cách Hanoi-BNP xây dựng báo cáo quản trị cho khách hàng: theo dõi doanh thu, chi phí, biên lợi nhuận và cơ cấu chi phí trên cùng một màn hình. Bạn có thể lọc và rê chuột để xem chi tiết.</p>
+      </div>
+
+      <div class="dash-wrap" data-dashboard data-reveal>
+        <div class="dash-filters">
+          <label class="dash-filter">
+            <span>Năm tài chính</span>
+            <select data-dash-filter="year">
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+            </select>
+          </label>
+          <label class="dash-filter">
+            <span>Mảng kinh doanh</span>
+            <select data-dash-filter="segment">
+              <option value="all">Toàn công ty</option>
+              <option value="a">Mảng A</option>
+              <option value="b">Mảng B</option>
+              <option value="c">Mảng C</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="dash-kpis" data-dash-kpis></div>
+
+        <div class="dash-charts">
+          <figure class="dash-card dash-card-wide">
+            <figcaption>Doanh thu và chi phí theo tháng</figcaption>
+            <div class="dash-plot">
+              <div data-dash-bars></div>
+              <div class="dash-tip" hidden></div>
+            </div>
+            <div class="dash-legend">
+              <span><i class="dash-sw dash-s1"></i>Doanh thu</span>
+              <span><i class="dash-sw dash-s2"></i>Chi phí</span>
+            </div>
+          </figure>
+
+          <figure class="dash-card">
+            <figcaption>Biên lợi nhuận theo tháng</figcaption>
+            <div class="dash-plot">
+              <div data-dash-line></div>
+              <div class="dash-tip" hidden></div>
+            </div>
+            <div class="dash-legend">
+              <span><i class="dash-sw dash-s3"></i>Biên lợi nhuận</span>
+            </div>
+          </figure>
+
+          <figure class="dash-card">
+            <figcaption>Cơ cấu chi phí cả năm</figcaption>
+            <div class="dash-break" data-dash-break></div>
+          </figure>
+        </div>
+
+        <div class="dash-tablebar">
+          <button class="btn-ghost" type="button" data-dash-table-toggle aria-expanded="false">
+            Xem bảng số liệu
+          </button>
+        </div>
+        <div class="dash-table" data-dash-table-wrap hidden>
+          <div data-dash-table></div>
+        </div>
+
+        <p class="dash-note">Toàn bộ con số trên dashboard này là dữ liệu mô phỏng, được sinh tự động chỉ để minh hoạ giao diện. Không chứa dữ liệu của khách hàng và chỉ xem được, không chỉnh sửa được.</p>
+      </div>
+
+      <div class="dash-capability">
+        <h3 data-reveal>Chúng tôi làm được gì với dữ liệu của bạn</h3>
+        <div class="grid grid-4">
+          
+          <div class="dash-cap-item" data-reveal style="transition-delay:0ms">
+            <h4>Kết nối và làm sạch dữ liệu</h4>
+            <p>Gộp số liệu từ phần mềm kế toán, bán hàng và bảng tính về một mô hình duy nhất, thống nhất cách tính.</p>
+          </div>
+          <div class="dash-cap-item" data-reveal style="transition-delay:70ms">
+            <h4>Báo cáo quản trị định kỳ</h4>
+            <p>Bộ chỉ tiêu doanh thu, chi phí, dòng tiền và hiệu quả từng mảng, cập nhật theo tháng hoặc theo tuần.</p>
+          </div>
+          <div class="dash-cap-item" data-reveal style="transition-delay:140ms">
+            <h4>Mô hình dự báo và kịch bản</h4>
+            <p>Gắn báo cáo với mô hình tài chính để thử các kịch bản giá, sản lượng, lãi suất trước khi ra quyết định.</p>
+          </div>
+          <div class="dash-cap-item" data-reveal style="transition-delay:210ms">
+            <h4>Bảo mật và phân quyền</h4>
+            <p>Dữ liệu của bạn chỉ hiển thị cho đúng người được phép; bản demo công khai này không chứa bất kỳ số liệu thật nào.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+        <div class="cta-band bg-navy calc-cta">
+          <div class="cta-band-copy">
+            <h2>Muốn phân tích sâu hơn cho dự án của bạn?</h2>
+            <p class="lede">Đội ngũ Hanoi-BNP có thể xây dựng mô hình tài chính chi tiết, phân tích độ nhạy và tư vấn phương án cấu trúc vốn phù hợp với dự án cụ thể của bạn.</p>
+          </div>
+          <a class="btn btn-accent" href="contact.html">Để được tư vấn cụ thể hơn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  </main>
+  
+<!-- ===== CHÂN TRANG: liên kết, mạng xã hội, miễn trừ trách nhiệm ===== -->
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-logo">Hanoi-BNP — Alternative Investments | Private Equity</span>
+        </a>
+        <p>Công ty tư vấn tài chính và M&A độc lập. Chúng tôi đứng về phía chủ doanh nghiệp Việt.</p>
+        <div class="footer-contact">
+          <a href="tel:+84823814444">+84 823 814 444</a>
+          <a href="mailto:hanoi-bnp@hotmail.com">hanoi-bnp@hotmail.com</a>
+        </div>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Trang</h4>
+        <ul><li><a href="about.html">Về chúng tôi</a></li><li><a href="services.html">Dịch vụ</a></li><li><a href="calculator.html">Công cụ</a></li><li><a href="insights.html">Bài viết</a></li><li><a href="contact.html">Liên hệ</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Dịch vụ</h4>
+        <ul><li><a href="services.html#fundraising">Huy động vốn</a></li><li><a href="services.html#modeling-valuation">Mô hình & định giá</a></li><li><a href="services.html#restructuring">Cấu trúc vốn</a></li><li><a href="services.html#investor-materials">Hồ sơ gọi vốn</a></li><li><a href="services.html#growth-strategy">Chiến lược tăng trưởng</a></li><li><a href="services.html#bond-debt">Trái phiếu & vốn vay</a></li></ul>
+      </div>
+    </div>
+
+    
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Hanoi-BNP. Bảo lưu mọi quyền.</span>
+      <span>Hào Nam, Đống Đa, Hà Nội</span>
+    </div>
+  </div>
+</footer>
+  <script src="js/main.js" defer></script>
+  <script>window.HBNP_CALC = {"unit":"tỷ đồng","unitYear":"năm","notes":{"npvGood":"Dự án tạo ra giá trị tăng thêm","npvBad":"Chưa bù đắp được chi phí vốn","irrGood":"Cao hơn tỷ suất chiết khấu","irrBad":"Thấp hơn tỷ suất chiết khấu","equityGood":"Đạt kỳ vọng của chủ sở hữu","equityBad":"Chưa đạt kỳ vọng của chủ sở hữu","paybackNone":"Không hoàn vốn trong vòng đời dự án","dscrGood":"Đủ khả năng trả nợ (≥ 1,20x)","dscrBad":"Rủi ro trả nợ, ngân hàng thường yêu cầu ≥ 1,20x","dscrNone":"Dự án không sử dụng vốn vay","marginGood":"Biên lợi nhuận tốt","marginBad":"Biên lợi nhuận mỏng, nhạy cảm với biến động chi phí"},"verdicts":{"strong":{"label":"Khả thi","text":"Theo các giả định đã nhập, dự án đáp ứng cả ba tiêu chí cơ bản: tạo ra giá trị tăng thêm, tỷ suất sinh lời vượt chi phí vốn và đủ khả năng trả nợ. Đây là cơ sở tốt để tiến hành thẩm định chi tiết."},"review":{"label":"Cần xem xét thêm","text":"Dự án đạt một phần tiêu chí. Thông thường cần điều chỉnh cơ cấu vốn, đàm phán lại chi phí đầu tư hoặc rà soát giả định doanh thu trước khi ra quyết định."},"weak":{"label":"Chưa khả thi","text":"Với các giả định hiện tại, dự án chưa đáp ứng các tiêu chí tài chính cơ bản. Cần xem xét lại quy mô đầu tư, cấu trúc doanh thu hoặc phương án tài trợ."}}};</script>
+  <script src="js/calculator.js" defer></script>
+  <script>window.HBNP_DASH = {"unit":"tỷ","months":["Th 1","Th 2","Th 3","Th 4","Th 5","Th 6","Th 7","Th 8","Th 9","Th 10","Th 11","Th 12"],"costCats":["Giá vốn","Nhân sự","Bán hàng & marketing","Quản lý chung"],"kpi":{"revenue":"Doanh thu","cost":"Chi phí","profit":"Lợi nhuận","margin":"Biên lợi nhuận"},"series":{"revenue":"Doanh thu","cost":"Chi phí","profit":"Lợi nhuận","margin":"Biên lợi nhuận"},"charts":{"monthly":"Doanh thu và chi phí theo tháng","margin":"Biên lợi nhuận theo tháng","breakdown":"Cơ cấu chi phí cả năm","table":"Số liệu chi tiết theo tháng (đơn vị: tỷ đồng)"},"tableHead":{"month":"Tháng"},"showTable":"Xem bảng số liệu","hideTable":"Ẩn bảng số liệu"};</script>
+  <script src="js/dashboard.js" defer></script>
+</body>
+</html>
